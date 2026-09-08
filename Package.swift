@@ -36,48 +36,48 @@ let package = Package(
   targets: [
     .binaryTarget(
       name: "Lynx",
-      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/3.9.0-1/Lynx.xcframework.zip",
-      checksum: "7e9f36cfa8edca8ba35164aa3160e4d00ad0793978892032c0fdf77472a9f2bb"
+      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/4.0.1-1/Lynx.xcframework.zip",
+      checksum: "9de320fa17e30bee723968fd3feff5ba39a071b97b4ce43cd6fcf6869466079d"
     ),
     .binaryTarget(
       name: "LynxBase",
-      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/3.9.0-1/LynxBase.xcframework.zip",
-      checksum: "83058ee7c12eba9d0b623bc463d7ac28f49e6545b4cb88ed214e8619fe30e4dd"
+      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/4.0.1-1/LynxBase.xcframework.zip",
+      checksum: "5822c0a15739101ff8cd64a10ce7752f0977d7c657832628550aa2beaa7969cf"
     ),
     .binaryTarget(
       name: "LynxServiceAPI",
-      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/3.9.0-1/LynxServiceAPI.xcframework.zip",
-      checksum: "34a402ef3cb0bf10357fe98a8c8c03fea68a3b2a853239b46824ea8ec2cef761"
+      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/4.0.1-1/LynxServiceAPI.xcframework.zip",
+      checksum: "f7c2163d15d750148bff021a16abcded4ab89d4b132e3969b47c7a13b1cd3508"
     ),
     .binaryTarget(
       name: "PrimJS",
-      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/3.9.0-1/PrimJS.xcframework.zip",
-      checksum: "a999e49babdf4a53cd8dbcd6ca40395741744b8d50da3c61dc155e6a68084b77"
+      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/4.0.1-1/PrimJS.xcframework.zip",
+      checksum: "10efe36feca4f921780bedcbcdb621f59bba3521cc6b415f76989596bd9d11e7"
     ),
     .binaryTarget(
       name: "LynxService",
-      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/3.9.0-1/LynxService.xcframework.zip",
-      checksum: "3cc9d55ce7df0339bc6a2f8bfbf1a4567512f33a4f4b405bc66bb1302584acb3"
+      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/4.0.1-1/LynxService.xcframework.zip",
+      checksum: "5e28139ab997d635ad0f75dbc92d86ede16624d047473b893e00acddac9c41f4"
     ),
     .binaryTarget(
       name: "BaseDevtool",
-      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/3.9.0-1/BaseDevtool.xcframework.zip",
-      checksum: "941daa599b840f8447b042262ff4133a4b2bdd10954850a2c8b2bf931bdc2e4e"
+      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/4.0.1-1/BaseDevtool.xcframework.zip",
+      checksum: "64d40f4754f2561617a2213b81b58b59f2a07ad9f408aabb1b200df0c3d51559"
     ),
     .binaryTarget(
       name: "DebugRouter",
-      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/3.9.0-1/DebugRouter.xcframework.zip",
-      checksum: "3bce0034ba5c9311349b8a66cef993ac37ace7d416422241dda4a8f1587c648e"
+      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/4.0.1-1/DebugRouter.xcframework.zip",
+      checksum: "643521909678d487652a5f2b1266e42313c92229802f5d5861552ee4910397b6"
     ),
     .binaryTarget(
       name: "LynxDevtool",
-      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/3.9.0-1/LynxDevtool.xcframework.zip",
-      checksum: "9759f49b3048cd9656a3f73feae649be562cbf61765286bd0a809a91068d5959"
+      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/4.0.1-1/LynxDevtool.xcframework.zip",
+      checksum: "a6b71b33ab03fe8a59655ee244b523ee05f33eaafd158d7ebc235d1bcd73d45b"
     ),
     .binaryTarget(
       name: "XElement",
-      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/3.9.0-1/XElement.xcframework.zip",
-      checksum: "4a864d184956eb680bb3c89fa7028d1383c52c4629ac08b02873ea049902915f"
+      url: "https://github.com/OhKanghoon/lynx-prebuild/releases/download/4.0.1-1/XElement.xcframework.zip",
+      checksum: "d73f015167b8b30129c3c9a94eb8a2b406989e08ef17dfa75dbb4f4767d0fc92"
     ),
     .target(name: "_LynxStub"),
   ]
