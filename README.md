@@ -4,14 +4,16 @@ A Swift Package Manager distribution of the Lynx iOS SDK. The repository holds o
 
 ## Binaries
 
-Most frameworks come straight from lynx-family's own release, the same artifacts [lynx-family/lynx-spm](https://github.com/lynx-family/lynx-spm) uses. That package cannot be used as is, because it bundles third-party libraries (`SocketRocket`, `SDWebImage`, `SDWebImageWebPCoder`, `libwebp`) under the same target names as their own packages, and SwiftPM refuses a graph with two targets of the same name. Its `XElement` and `LynxService` binaries also carry every subspec, so they are rebuilt by [lynx-prebuild](https://github.com/OhKanghoon/lynx-prebuild) instead.
+Every binary comes from a [lynx-prebuild](https://github.com/OhKanghoon/lynx-prebuild) release. Most are lynx-family's own frameworks, the same artifacts [lynx-family/lynx-spm](https://github.com/lynx-family/lynx-spm) uses, with their debug info stripped: it is almost all of their size, 3.9 GB of the `Lynx` simulator slice, and tools that hash whole files, such as Tuist, fail on archives past 2 GB. Crash reports still resolve Lynx frames to function names.
+
+lynx-family/lynx-spm cannot be used as is, because it bundles third-party libraries (`SocketRocket`, `SDWebImage`, `SDWebImageWebPCoder`, `libwebp`) under the same target names as their own packages, and SwiftPM refuses a graph with two targets of the same name. Its `XElement` and `LynxService` binaries also carry every subspec, so lynx-prebuild rebuilds them instead.
 
 | Target | Source |
 | --- | --- |
-| `Lynx`, `LynxBase`, `LynxServiceAPI`, `PrimJS` | lynx-family release |
-| `LynxDevtool`, `BaseDevtool`, `DebugRouter` | lynx-family release |
-| `LynxService` (`Devtool` subspec only) | lynx-prebuild release |
-| `XElement` (`BlurView`, `Input`, `Overlay`, `ScrollCoordinator`, `Video`, `ViewPager`, `WebView`) | lynx-prebuild release |
+| `Lynx`, `LynxBase`, `LynxServiceAPI`, `PrimJS` | lynx-family release, stripped |
+| `LynxDevtool`, `BaseDevtool`, `DebugRouter` | lynx-family release, stripped |
+| `LynxService` (`Devtool` subspec only) | built by lynx-prebuild |
+| `XElement` (`BlurView`, `Input`, `Overlay`, `ScrollCoordinator`, `Video`, `ViewPager`, `WebView`) | built by lynx-prebuild |
 
 All of them are static frameworks. `LynxDevtool` references `SocketRocket` without bundling it, so the app that links the `LynxDevtool` product provides `SocketRocket` itself.
 
@@ -30,16 +32,16 @@ Static frameworks cannot carry resources, so `LynxPackageSupport` ships `LynxRes
 
 ## Updating
 
-1. Release `XElement` and `LynxService` for the new version from lynx-prebuild.
-2. Update `lynxVersion`, `prebuildTag` and every checksum in `Package.swift`. lynx-family's checksums are in `spm/PackageArtifacts.json` of lynx-family/lynx-spm at the version tag; lynx-prebuild's are in its release notes.
+1. Release the new version from lynx-prebuild.
+2. Update `prebuildTag` and every checksum in `Package.swift` from the lynx-prebuild release notes.
 3. Replace the resource bundles under `Sources/LynxPackageSupport/Resources` with the ones from lynx-family/lynx-spm at the version tag.
-4. Tag this repository with the new version.
+4. Tag this repository with the lynx-prebuild tag, so a rebuild of the same Lynx version gets a `-N` suffix like `4.3.0-1`.
 
 ## Installation
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/OhKanghoon/lynx-spm.git", exact: "4.3.0")
+    .package(url: "https://github.com/OhKanghoon/lynx-spm.git", exact: "4.3.0-1")
 ]
 ```
 
