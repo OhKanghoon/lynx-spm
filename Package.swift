@@ -58,8 +58,6 @@ let package = Package(
       name: "LynxPackageSupport",
       resources: [
         .copy("Resources/LynxResources.bundle"),
-        .copy("Resources/LynxDebugResources.bundle"),
-        .copy("Resources/LynxBaseDevToolResources.bundle"),
       ],
       linkerSettings: [
         .linkedFramework("AVFoundation"),

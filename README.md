@@ -28,20 +28,24 @@ All of them are static frameworks. `LynxDevtool` references `SocketRocket` witho
 
 ## Resources
 
-Static frameworks cannot carry resources, so `LynxPackageSupport` ships `LynxResources.bundle`, `LynxDebugResources.bundle` and `LynxBaseDevToolResources.bundle`, copied from lynx-family/lynx-spm at the same version, together with the system frameworks and libraries the binaries link. Lynx looks the bundles up inside `Lynx_LynxPackageSupport.bundle`, which SwiftPM derives from the package and target names, so neither name can change.
+Static frameworks cannot carry resources, so they ship separately, copied from lynx-family/lynx-spm at the same version.
+
+`LynxPackageSupport` ships `LynxResources.bundle` together with the system frameworks and libraries the binaries link. Lynx looks the bundle up inside `Lynx_LynxPackageSupport.bundle`, which SwiftPM derives from the package and target names, so neither name can change.
+
+`DevToolResources` holds `LynxDebugResources.bundle` and `LynxBaseDevToolResources.bundle`, which belong to no target. LogBox and the recorder only look at the root of the main bundle, where SwiftPM cannot place a target's resources. An app that links the `LynxDevtool` product must add both bundles to its own resources, and an app that does not link it does not ship them.
 
 ## Updating
 
 1. Release the new version from lynx-prebuild.
 2. Update `prebuildTag` and every checksum in `Package.swift` from the lynx-prebuild release notes.
-3. Replace the resource bundles under `Sources/LynxPackageSupport/Resources` with the ones from lynx-family/lynx-spm at the version tag.
-4. Tag this repository with the lynx-prebuild tag, so a rebuild of the same Lynx version gets a `-N` suffix like `4.3.0-1`.
+3. Replace the resource bundles under `Sources/LynxPackageSupport/Resources` and `DevToolResources` with the ones from lynx-family/lynx-spm at the version tag.
+4. Tag this repository with the Lynx version, adding a `-N` suffix like `4.3.0-1` when the binaries or this package change without a new Lynx version.
 
 ## Installation
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/OhKanghoon/lynx-spm.git", exact: "4.3.0-1")
+    .package(url: "https://github.com/OhKanghoon/lynx-spm.git", exact: "4.3.0-2")
 ]
 ```
 
